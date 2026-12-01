@@ -75,17 +75,27 @@
   .split .w{display:inline-block; white-space:nowrap}
   .split .ch{
     display:inline-block; white-space:pre;
-    background:linear-gradient(100deg, var(--gold-deep) 0%, var(--gold) 28%, var(--gold-pale) 50%, var(--gold) 72%, var(--gold-deep) 100%);
-    background-size:240% 100%;
-    -webkit-background-clip:text; background-clip:text;
-    -webkit-text-fill-color:transparent; color:transparent;
+    color:#f5dc9a;
   }
   /* the script font's space glyph is very wide — tighten the gap between words */
   .split .ch.sp{width:.17em}
   .armed .split .ch{opacity:0}
   .play .split .ch{
-    animation:chIn .85s cubic-bezier(.19,.75,.25,1) both, shimmer 7s linear infinite;
-    animation-delay:calc(var(--i) * 52ms), calc(var(--i) * -.24s);
+    animation:chIn .85s cubic-bezier(.19,.75,.25,1) both;
+    animation-delay:calc(var(--i) * 52ms);
+  }
+  /* the names read as one clean word: the ampersand inside a name block
+     takes the same solid warm-gold fill as the letters (no gradient
+     shimmer), and a soft dark radial halo sits behind each name block
+     so the lettering lifts cleanly off the artwork — no visible edges */
+  .cover-names .shimmer, .hero-names .shimmer{
+    background:none; animation:none;
+    -webkit-text-fill-color:#f5dc9a; color:#f5dc9a;
+  }
+  .cover-names::before, .hero-names::before{
+    content:""; position:absolute; z-index:-1; left:50%; top:50%;
+    width:122%; height:134%; transform:translate(-50%,-50%); pointer-events:none;
+    background:radial-gradient(ellipse at center, rgba(1,10,14,.74) 0%, rgba(1,10,14,.46) 50%, rgba(1,10,14,0) 75%);
   }
   @keyframes chIn{
     0%{opacity:0; transform:translateY(.38em) rotate(2.5deg) scale(.92); filter:blur(3px)}
@@ -308,7 +318,7 @@
     border:1px solid var(--line-soft); pointer-events:none;
   }
   .cover-emblem img{width:100%; height:100%; object-fit:cover; border-radius:50%; display:block}
-  .cover-names{font-family:"Alex Brush", cursive; font-size:clamp(2.6rem, 11.6vw, 5.3rem); line-height:1.22; letter-spacing:.01em; margin:10px 0 2px; font-weight:400; filter:drop-shadow(0 2px 5px rgba(0,0,0,.55)) drop-shadow(0 4px 20px rgba(2,16,22,.55))}
+  .cover-names{position:relative; font-family:"Alex Brush", cursive; font-size:clamp(2.6rem, 11.6vw, 5.3rem); line-height:1.22; letter-spacing:.01em; margin:10px 0 2px; font-weight:400; filter:drop-shadow(0 3px 10px rgba(1,10,14,.6))}
   .cover-amp{font-family:"Alex Brush", cursive; font-size:2.3rem; display:block; line-height:1.05}
   .cover-blessing{
     position:relative; font-style:italic; font-weight:600; color:#fffbe9; margin:14px 0 0; line-height:1.45;
@@ -399,7 +409,7 @@
   }
   @keyframes featherShimmer{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14) saturate(1.12)}}
   .emblem figcaption{font-family:"Cinzel", serif; font-size:.6rem; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--gold-bright); margin-top:12px; text-shadow:0 1px 3px rgba(0,0,0,.8), 0 2px 12px rgba(2,16,22,.9)}
-  .hero-names{font-family:"Alex Brush", cursive; font-weight:400; font-size:clamp(2.75rem, 12.6vw, 6rem); line-height:1.24; letter-spacing:.01em; margin:40px 0 0; filter:drop-shadow(0 2px 5px rgba(0,0,0,.5)) drop-shadow(0 4px 20px rgba(2,16,22,.5))}
+  .hero-names{position:relative; font-family:"Alex Brush", cursive; font-weight:400; font-size:clamp(2.75rem, 12.6vw, 6rem); line-height:1.24; letter-spacing:.01em; margin:40px 0 0; filter:drop-shadow(0 3px 10px rgba(1,10,14,.6))}
   .hero-amp{display:block; font-size:.55em; line-height:1.05}
   .invite-line{font-size:1.24rem; font-style:italic; font-weight:500; color:#eef2df; max-width:570px; margin:16px auto 0; text-shadow:0 1px 3px rgba(0,0,0,.55), 0 2px 12px rgba(2,16,22,.7)}
   .parents{display:grid; gap:18px; margin-top:36px}
